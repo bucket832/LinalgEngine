@@ -1,0 +1,16 @@
+#include <pybind11/pybind11.h>
+#include "include/linalg.h"
+
+namespace py = pybind11;
+
+PYBIND11_MODULE(linalg, m) {
+    m.doc() = "linear algebra library!";
+
+    py::class_<Matrix>(m, "Matrix")
+        .def(py::init<py::buffer, py::buffer>())
+        .def("__str__", &Matrix::__str__)
+        .def("printValues", &Matrix::printValues);
+    
+    m.def("addMatrix", &addMatrix, "A function that adds 2 matrices of the same size");
+}
+
