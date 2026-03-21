@@ -12,5 +12,6 @@ PYBIND11_MODULE(linalg, m) {
         .def("printValues", &Matrix::printValues);
     
     m.def("addMatrix", &addMatrix, "A function that adds 2 matrices of the same size");
+    m.def("multiplyMatrix", &multiplyMatrix, "A function that multiplies 2 matrices of sizes (n, m), (m, o)");
 }
 
