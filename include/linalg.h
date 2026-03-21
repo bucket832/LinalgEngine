@@ -21,7 +21,7 @@ class Matrix {
 };
 
 Matrix addMatrix(Matrix* first, Matrix* second);
-// Matrix add(Matrix* first, double constant);
+Matrix multiplyMatrix(Matrix* first, Matrix* second);
 
 
 
