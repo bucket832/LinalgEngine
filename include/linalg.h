@@ -11,6 +11,7 @@ class Matrix {
         Matrix(int* shape_, int shape_length_);
         Matrix(int data_length, int* shape, int shape_length);
         void printValues();
+        bool operator==(const Matrix& other); 
         int* shape;
         size_t shape_length;
         double* data;
