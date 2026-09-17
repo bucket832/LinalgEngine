@@ -44,3 +44,36 @@ install(TARGETS example DESTINATION .)
 install(TARGETS linalg DESTINATION .)
 
 
+execute_process(
+    COMMAND xcrun --sdk macosx --show-sdk-path
+    OUTPUT_VARIABLE SDK_PATH
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+)
+
+
+find_package(Python3 COMPONENTS Interpreter REQUIRED)
+
+add_custom_command(
+    TARGET linalg POST_BUILD
+    COMMAND ${Python3_EXECUTABLE} -m pybind11_stubgen
+            $<TARGET_FILE_BASE_NAME:linalg>
+            -o "${CMAKE_CURRENT_SOURCE_DIR}"
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+    COMMENT "Generating stubs in ${CMAKE_CURRENT_SOURCE_DIR}..."
+)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
