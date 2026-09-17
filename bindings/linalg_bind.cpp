@@ -13,6 +13,7 @@ PYBIND11_MODULE(linalg, m) {
         .def("__eq__", &Matrix::operator==);
     
     m.def("addMatrix", &addMatrix, "A function that adds 2 matrices of the same size");
+    m.def("naiveMatMul", &naiveMatMul, "A function that multiplies 2 matrices of sizes (n, m), (m, o)");
     m.def("multiplyMatrix", &multiplyMatrix, "A function that multiplies 2 matrices of sizes (n, m), (m, o)");
 }
 

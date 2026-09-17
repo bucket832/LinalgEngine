@@ -22,6 +22,7 @@ class Matrix {
 };
 
 Matrix addMatrix(Matrix* first, Matrix* second);
+Matrix naiveMatMul(Matrix* first, Matrix* second);
 Matrix multiplyMatrix(Matrix* first, Matrix* second);
 
 

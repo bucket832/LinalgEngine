@@ -37,7 +37,7 @@ print(f"LinAlg Execution time: {elapsed_time:.4f} seconds")
 
 start_time = time.perf_counter()
 
-np_out = np.dot(np_a, np_b)
+np_out = np_a @ np_b
 
 end_time = time.perf_counter()
 
@@ -46,4 +46,3 @@ end_time = time.perf_counter()
 
 elapsed_time = end_time - start_time
 print(f"Numpy Execution time: {elapsed_time:.4f} seconds")
-

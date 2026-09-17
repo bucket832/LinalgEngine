@@ -1,10 +1,9 @@
 # LinalgEngine
-Simple linear algebra engine to understand ML efficiency
+Simple linear algebra engine to understand ML efficiency. The point 
 
 
 ## Usage
 pip install .
-python3 test.py
 
 
 
@@ -18,3 +17,4 @@ Cpp library header files
 
 ## src/
 Cpp library source code
+- The interesting code
