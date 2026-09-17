@@ -1,4 +1,5 @@
 #include "include/linalg.h"
+#include <iomanip>
 #include <string>
 #include <iostream>
 #include <stdexcept>
@@ -9,14 +10,12 @@ Matrix::Matrix(py::buffer data_buf, py::buffer shape_buf) {
     data = static_cast<double*>(data_info.ptr);
     data_length = data_info.size;
     py::buffer_info shape_info = shape_buf.request();
-    std::cout << "Shape type size " << shape_info.itemsize << "\n" << "Int size " << std::to_string(sizeof(int)) << "\n";
     shape = static_cast<int*>(shape_info.ptr);
     shape_length = shape_info.size;
     int expected_length = 1;
     for (int i = 0; i < shape_length; i++) {
         expected_length *= shape[i];
     }
-    std::cout << expected_length << "\n";
     if (expected_length != data_length) {
         throw std::length_error("Input array size does not match projected size from shape");
         std::cout << "Expected Length " << expected_length << "\n";
@@ -38,7 +37,6 @@ Matrix::Matrix(int* shape_, int shape_length_) {
     shape_capsule = py::capsule(shape);
 }
 
-
 std::string Matrix::__str__() {
     std::string shape_str = "(";
     for (int i = 0; i < shape_length; i++) {
@@ -56,7 +54,7 @@ void Matrix::printValues() {
         for (size_t r = 0; r < std::min(10, shape[0]); r++) {
             std::cout << ("[");
             for (size_t c = 0; c < std::min(shape[1], 10); c++) {
-                std::cout << data[(r * shape[1]) + c] << ", ";
+                std::cout << std::setprecision(17) << data[(r * shape[1]) + c] << ", ";
             }
             std::cout << ("]\n");
         }
@@ -68,6 +66,24 @@ void Matrix::printValues() {
         }
         std::cout << ("\n");
     }
+}
+
+bool Matrix::operator==(const Matrix& other) {
+    double EPS = 0.001;
+    if (shape_length != other.shape_length) {
+        return false;
+    }
+    for (int i = 0; i < shape_length; i++) {
+        if (shape[i] != other.shape[i]) {
+            return false;
+        }
+    }
+    for (int i = 0; i < data_length; i++) {
+        if (std::abs(data[i] - other.data[i]) > EPS) {
+            return false;
+        }
+    }
+    return true;
 }
 
 
@@ -104,9 +120,7 @@ Matrix multiplyMatrix(Matrix* first, Matrix* second) {
             double squash_sum = 0;
             for (int i = 0; i < squashed_dim; i++) {
                 squash_sum += first->data[r*first->shape[1] + i] * second->data[i*second->shape[1] + c];
-                // std::cout << first->data[r*first->shape[1] + i] << " " << second->data[i*second->shape[1] + c] << "\n";
             }
-            // std::cout << "\n";
             m.data[(r*second->shape[1])+c] = squash_sum;
         }
     }
