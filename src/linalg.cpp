@@ -5,7 +5,6 @@
 #include <stdexcept>
 
 Matrix::Matrix(py::buffer data_buf, py::buffer shape_buf) {
-    py::print(shape_buf);
     py::buffer_info data_info = data_buf.request();
     data = static_cast<double*>(data_info.ptr);
     data_length = data_info.size;
@@ -87,6 +86,7 @@ bool Matrix::operator==(const Matrix& other) {
 }
 
 
+
 Matrix addMatrix(Matrix *first, Matrix *second) {
     if (first->shape_length != second->shape_length) {
         throw std::length_error("Input arrays shapes do not match");
@@ -97,6 +97,7 @@ Matrix addMatrix(Matrix *first, Matrix *second) {
         }
     }
     Matrix m = Matrix(first->shape, first->shape_length);
+    #pragma clang loop vectorize(disable)
     for (int i = 0; i < first->data_length; i++) {
         m.data[i] = first->data[i] + second->data[i];
     }

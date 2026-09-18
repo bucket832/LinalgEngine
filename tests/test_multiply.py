@@ -11,19 +11,11 @@ def test_ints_small_square():
     helper_test_assert(rows=10, squashed=10, columns=10, max=10)
 
 def test_ints_small():
-    helper_test_assert(rows=12, squashed=20, columns=30, max=10)
-
-def test_ints_small():
-    helper_test_assert(rows=10, squashed=10, columns=10, max=10)
-
-def test_ints_small():
     helper_test_assert(rows=10, squashed=10, columns=10, max=10)
 
 
 
-def helper_test_assert(rows, squashed, columns, max, integer=True):
-    if integer==True:
-        pass
+def helper_test_assert(rows, squashed, columns, max):
     a = array.array('d', [int(random.random() * max) for i in range(rows*squashed)])
     b = array.array('d', [int(random.random() * max) for i in range(squashed*columns)])
     a_shape = array.array('i', [rows, squashed])
