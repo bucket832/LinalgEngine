@@ -53,13 +53,16 @@ execute_process(
 
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
 
+set(STUB_DESTINATION "${CMAKE_CURRENT_SOURCE_DIR}/.venv/lib/python3.14/site-packages") # Define your destination path
+
+
 add_custom_command(
     TARGET linalg POST_BUILD
-    COMMAND ${Python3_EXECUTABLE} -m pybind11_stubgen
-            $<TARGET_FILE_BASE_NAME:linalg>
-            -o "${CMAKE_CURRENT_SOURCE_DIR}"
+    COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=$<TARGET_FILE_DIR:linalg>
+            ${Python3_EXECUTABLE} -m pybind11_stubgen linalg
+            -o "${STUB_DESTINATION}" 
     WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
-    COMMENT "Generating stubs in ${CMAKE_CURRENT_SOURCE_DIR}..."
+    COMMENT "Generating stubs in ${STUB_DESTINATION}..."
 )
 
 
