@@ -34,6 +34,13 @@ pybind11_add_module(linalg
     src/linalg.cpp
 )
 
+# Target-specific compiler flags
+target_compile_options(linalg PRIVATE
+    $<$<CXX_COMPILER_ID:GNU,Clang>:-O3 -Wall -Wextra -march=native>
+    $<$<CXX_COMPILER_ID:MSVC>:/O2 /W4>
+)
+
+
 target_include_directories(linalg
     PRIVATE
         ${PROJECT_SOURCE_DIR}

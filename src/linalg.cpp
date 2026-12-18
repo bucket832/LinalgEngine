@@ -86,7 +86,6 @@ bool Matrix::operator==(const Matrix& other) {
 }
 
 
-
 Matrix addMatrix(Matrix *first, Matrix *second) {
     if (first->shape_length != second->shape_length) {
         throw std::length_error("Input arrays shapes do not match");
@@ -102,9 +101,7 @@ Matrix addMatrix(Matrix *first, Matrix *second) {
         m.data[i] = first->data[i] + second->data[i];
     }
     return m;
-} 
-
-
+}
 
 Matrix naiveMatMul(Matrix* first, Matrix* second) {
     if (first->shape_length != second->shape_length && first->shape_length != 2) {
@@ -128,6 +125,34 @@ Matrix naiveMatMul(Matrix* first, Matrix* second) {
     return m;
 }
 
+Matrix columnMajorMatMul(Matrix* first, Matrix* second) {
+    if (first->shape_length != second->shape_length && first->shape_length != 2) {
+        throw std::length_error("Matrix dimensions incorrect (both must be 2 dimensional)");
+    }
+    if (first->shape[1] != second->shape[0]) {
+        throw std::length_error("Matrix shapes incorrect (must match (a, b), (b, c))");
+    }
+    int squashed_dim = first->shape[1];
+    int new_shape[2] = {first->shape[0], second->shape[1]};
+    Matrix m = Matrix(new_shape, 2);
+    for (int r = 0;  r < first->shape[0]; r++) {
+        for (int c = 0;  c < second->shape[1]; c++) {
+            double squash_sum = 0;
+            for (int i = 0; i < squashed_dim; i++) {
+                squash_sum += first->data[r*first->shape[1] + i] * second->data[i*second->shape[1] + c];
+            }
+            m.data[(r*second->shape[1])+c] = squash_sum;
+        }
+    }
+    return m;
+}
+
+
+
+
+
+
+
 Matrix multiplyMatrix(Matrix* first, Matrix* second) {
     if (first->shape_length != second->shape_length && first->shape_length != 2) {
         throw std::length_error("Matrix dimensions incorrect (both must be 2 dimensional)");
@@ -140,6 +165,9 @@ Matrix multiplyMatrix(Matrix* first, Matrix* second) {
     Matrix m = Matrix(new_shape, 2);
     return m;
 }
+
+
+
 
 
 
