@@ -4,6 +4,7 @@ import random
 import numpy as np
 from utility import stopwatch
 
+
 a = array.array('d', [random.random() for i in range(1000000)])
 b = array.array('d', [random.random() for i in range(1000000)])
 a_shape = array.array('i', [1000, 1000])
